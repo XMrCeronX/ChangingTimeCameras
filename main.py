@@ -51,7 +51,7 @@ def create_driver():
     return driver
 
 
-def change_camera_time(driver, wait, url):
+def change_time_camera(driver, wait, url):
     try:
         print(f'Start: {url}')
         # now = datetime.now()
@@ -130,4 +130,4 @@ if __name__ == '__main__':
     driver = create_driver()
     wait = WebDriverWait(driver, Config.web_driver_wait)
 
-    change_camera_time(driver, wait, Config.start_url)
+    change_time_camera(driver, wait, Config.start_url)
