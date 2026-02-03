@@ -42,9 +42,10 @@ def print_iframes(driver, print_all_attrs=False):
         logging.info('')
 
 
-def create_driver():
+def create_driver(open_devtools=False):
     options = Options()
-    options.add_argument('--auto-open-devtools-for-tabs')
+    if open_devtools:
+        options.add_argument('--auto-open-devtools-for-tabs')
 
     driver = webdriver.Chrome(options=options)
     driver.maximize_window()
@@ -98,7 +99,7 @@ def change_time_camera(driver: WebDriver, wait, url):
             label_sync_computer_time = wait.until(
                 EC.element_to_be_clickable((By.CSS_SELECTOR, "label[lk='syncComputerTime']")))
             label_sync_computer_time.click()
-        except TimeoutException as err:
+        except TimeoutException:
             # переход на вкладку date and time
             # logging.info(f'{format_exc()}')
             logging.info(f'We in \'Zone\' page')
@@ -143,7 +144,7 @@ def change_time_camera(driver: WebDriver, wait, url):
 
 if __name__ == '__main__':
     init_logging()
-    driver = create_driver()
+    driver = create_driver(False)
     wait = WebDriverWait(driver, Config.web_driver_wait)
 
     change_time_camera(driver, wait, Config.start_url)
