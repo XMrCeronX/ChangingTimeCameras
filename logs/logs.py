@@ -3,7 +3,7 @@ from config import Config
 
 
 def init_logging():
-    logFormatter = Formatter("%(asctime)s [%(threadName)s] [%(levelname)-5.5s]: %(message)s.")
+    logFormatter = Formatter("%(asctime)s [%(threadName)s] [%(levelname)-7.7s]: %(message)s.")
     rootLogger = getLogger()
     rootLogger.setLevel(Config.LEVEL)
 
