@@ -72,8 +72,8 @@ def change_time_camera(driver, wait, url):
         try:
             btn_ok = wait.until(EC.element_to_be_clickable((By.ID, "btnOK")))
             btn_ok.click()
-        except Exception:
-            logging.info('Ошибка на стадии проверки')
+        except TimeoutException as err:
+            logging.info(f'Button \'btnOK\' not found. Error: {err}')
 
         # 3 вошедший в систему
 
@@ -97,8 +97,7 @@ def change_time_camera(driver, wait, url):
                 EC.element_to_be_clickable((By.CSS_SELECTOR, "label[lk='syncComputerTime']")))
             label_sync_computer_time.click()
         except TimeoutException as err:
-            logging.info('123321')
-            logging.info(fr'{type(err)}: {err}')
+            logging.info(f'Error: {err}')
 
         # # 6 настройка времени
         # driver.get(Config.page_6)
